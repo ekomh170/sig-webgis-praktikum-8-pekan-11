@@ -120,6 +120,12 @@ USE_TZ = True
 
 STATIC_URL = "static/"
 
+# Folder static di root project (sejajar dengan app) berisi file JSON/GeoJSON
+# yang dimuat Leaflet, misalnya static/json/provinces.json.
+STATICFILES_DIRS = [
+    BASE_DIR / "static",
+]
+
 
 # Email
 # https://docs.djangoproject.com/en/6.1/topics/email/#topic-email-configuration
