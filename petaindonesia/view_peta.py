@@ -1,6 +1,8 @@
 from django.shortcuts import render
 from django.http import HttpResponse
 
+from .views import IDENTITAS
+
 # Titik pusat kota Jabodetabek. Koordinat dan atribut sama dengan dataset
 # jabotabek.geojson pada Praktikum 5 (estimasi BPS pertengahan 2024).
 KOTA_JABODETABEK = [
@@ -53,7 +55,7 @@ def peta03(request):
 
 def peta_provinsi(request):
     # Template memuat static/json/provinces.json lewat fetch()
-    return render(request, "petaindonesia/peta_provinsi.html")
+    return render(request, "petaindonesia/peta_provinsi.html", {"identitas": IDENTITAS})
 
 
 # Kode provinsi = nama file GeoJSON di static/json (31.geojson = DKI Jakarta)
@@ -62,5 +64,5 @@ KODE_PROVINSI_JAWA = ["31", "32", "33", "34", "35", "36"]
 
 
 def petani_jawa(request):
-    context = {"kode_provinsi": KODE_PROVINSI_JAWA}
+    context = {"kode_provinsi": KODE_PROVINSI_JAWA, "identitas": IDENTITAS}
     return render(request, "petaindonesia/petani_jawa.html", context)

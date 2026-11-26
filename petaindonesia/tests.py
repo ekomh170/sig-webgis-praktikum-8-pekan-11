@@ -13,6 +13,14 @@ class HalamanPetaTest(TestCase):
                     "/petaindonesia/provinsi/", "/petaindonesia/petani_jawa/"]:
             self.assertContains(resp, f'href="{url}"')
 
+    def test_identitas_mahasiswa_tampil(self):
+        for url in ["/", "/petaindonesia/provinsi/", "/petaindonesia/petani_jawa/"]:
+            resp = self.client.get(url)
+            for teks in ["Eko Muchamad Haryono", "0110223079", "Teknik Informatika",
+                         "Semester 7" if url != "/" else "<dd>7</dd>",
+                         "Angkatan 2023" if url != "/" else "<dd>2023</dd>"]:
+                self.assertContains(resp, teks)
+
     def test_welcome(self):
         resp = self.client.get("/welcome/")
         self.assertContains(resp, "Selamat Datang di Situs Kami !")

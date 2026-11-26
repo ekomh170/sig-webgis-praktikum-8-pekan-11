@@ -185,6 +185,36 @@
         font-weight: 600;
         text-align: center;
       }
+      .pembuat {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 10px 12px;
+        border: 1px solid var(--garis);
+        margin: 0 10px 10px;
+        border-radius: 12px;
+        background: #fff;
+        font-size: 12px;
+        line-height: 1.4;
+        color: var(--redup);
+      }
+      .pembuat .inisial {
+        flex: none;
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        background: var(--biru);
+        color: #fff;
+        font-size: 12px;
+        font-weight: 700;
+      }
+      .pembuat b {
+        display: block;
+        color: var(--teks);
+        font-size: 12.5px;
+      }
       .pesan {
         padding: 12px 8px;
         font-size: 13px;
@@ -330,6 +360,10 @@
         </div>
         <div id="jumlah"></div>
         <div id="daftar"><div class="pesan">Memuat data...</div></div>
+        <div class="pembuat">
+          <span class="inisial" aria-hidden="true">EM</span>
+          <span><b>{{ identitas.nama }}</b>NIM {{ identitas.nim }} · {{ identitas.prodi }} · Semester {{ identitas.semester }} · Angkatan {{ identitas.angkatan }}</span>
+        </div>
       </div>
       <div id="map"></div>
     </div>

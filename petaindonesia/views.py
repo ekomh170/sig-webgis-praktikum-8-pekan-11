@@ -6,6 +6,16 @@ def welcome(request):
     return HttpResponse("<h1>Selamat Datang di Situs Kami !</h1>")
 
 
+# Identitas mahasiswa, ditampilkan di beranda dan di panel halaman peta.
+IDENTITAS = {
+    "nama": "Eko Muchamad Haryono",
+    "nim": "0110223079",
+    "prodi": "Teknik Informatika",
+    "semester": 7,
+    "angkatan": 2023,
+}
+
+
 # Daftar halaman untuk beranda (alamat "/"), urut sesuai modul.
 # grup = praktikum asal halaman, tag = jenis latihan (ditampilkan sebagai label).
 HALAMAN = [
@@ -34,6 +44,6 @@ HALAMAN = [
 
 
 def beranda(request):
-    return render(request, "petaindonesia/beranda.html", {"halaman": HALAMAN})
+    return render(request, "petaindonesia/beranda.html", {"halaman": HALAMAN, "identitas": IDENTITAS})
 
 # Create your views here.
