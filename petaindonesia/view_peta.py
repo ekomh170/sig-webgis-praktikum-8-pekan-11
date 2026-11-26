@@ -32,3 +32,21 @@ def petadua(request):
         "kota": kota,
     }
     return render(request, 'petaindonesia/petadua.html', context)
+
+
+# --- Praktikum 8: Leaflet.js lanjutan -------------------------------------
+
+def peta01(request):
+    # Step 1-2 modul: peta dasar OpenStreetMap
+    return render(request, 'petaindonesia/peta01.html')
+
+
+def peta02(request):
+    # Marker, circle, polygon, dan popup
+    return render(request, 'petaindonesia/peta02.html')
+
+
+def peta03(request):
+    # Memuat objek GeoJSON (titik Kampus A STT-NF) dengan L.geoJSON
+    return render(request, 'petaindonesia/peta03.html')
+
