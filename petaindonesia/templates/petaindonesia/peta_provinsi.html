@@ -12,36 +12,87 @@
       crossorigin=""
     />
     <style>
+      :root {
+        --navy: #0f2a44;
+        --biru: #1f4e79;
+        --biru-muda: #e8f0f9;
+        --hijau: #2f855a;
+        --latar: #f3f5f8;
+        --teks: #1b2733;
+        --redup: #5f6b7a;
+        --garis: #e3e8ef;
+        --bayang: 0 6px 24px rgba(15, 42, 68, 0.12);
+      }
       * {
         box-sizing: border-box;
       }
-      /* Header setinggi isinya, wadah (daftar + peta) mengisi sisa layar.
+      /* Bilah atas setinggi isinya, wadah (daftar + peta) mengisi sisa layar.
          100dvh mengikuti tinggi layar ponsel saat bilah alamat muncul/hilang. */
       body {
         margin: 0;
-        font-family: system-ui, sans-serif;
+        font-family:
+          "Segoe UI",
+          system-ui,
+          -apple-system,
+          sans-serif;
+        color: var(--teks);
+        background: var(--latar);
         display: flex;
         flex-direction: column;
         height: 100vh;
         height: 100dvh;
       }
-      header {
+      button,
+      input {
+        font: inherit;
+        color: inherit;
+      }
+
+      .topbar {
         flex: none;
-        min-height: 52px;
-        padding: 8px 16px;
-        background: #1f4e79;
-        color: #fff;
         display: flex;
         align-items: center;
+        gap: 12px;
+        padding: 10px 18px;
+        background: linear-gradient(120deg, var(--navy), var(--biru));
+        color: #fff;
       }
-      header h1 {
+      .logo {
+        flex: none;
+        width: 38px;
+        height: 38px;
+        border-radius: 11px;
+        display: grid;
+        place-items: center;
+        background: rgba(255, 255, 255, 0.14);
+      }
+      .topbar h1 {
         margin: 0;
         font-size: 18px;
+        font-weight: 650;
       }
-      header small {
+      .topbar small {
         display: block;
-        font-size: 12px;
-        opacity: 0.85;
+        margin-top: 2px;
+        font-size: 12.5px;
+        opacity: 0.8;
+      }
+      .kembali {
+        margin-left: auto;
+        flex: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 7px 12px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.14);
+        color: #fff;
+        font-size: 13px;
+        text-decoration: none;
+      }
+      .kembali:hover,
+      .kembali:focus-visible {
+        background: rgba(255, 255, 255, 0.26);
       }
 
       .wadah {
@@ -50,76 +101,159 @@
         min-height: 0;
       }
       #panel {
-        width: 280px;
+        width: 300px;
+        flex: none;
         display: flex;
         flex-direction: column;
-        border-right: 1px solid #ddd;
-        background: #fafafa;
+        border-right: 1px solid var(--garis);
+        background: var(--latar);
+      }
+      .cari-bungkus {
+        position: relative;
+        margin: 14px 14px 6px;
+      }
+      .cari-bungkus svg {
+        position: absolute;
+        left: 12px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: var(--redup);
+        pointer-events: none;
       }
       #cari {
-        margin: 10px;
-        padding: 6px 10px;
-        border: 1px solid #ccc;
-        border-radius: 4px;
+        width: 100%;
+        padding: 10px 12px 10px 36px;
+        border: 1px solid var(--garis);
+        border-radius: 999px;
+        background: #fff;
+        outline: none;
+        transition:
+          border-color 0.15s,
+          box-shadow 0.15s;
+      }
+      #cari:focus {
+        border-color: var(--biru);
+        box-shadow: 0 0 0 3px rgba(31, 78, 121, 0.15);
+      }
+      #jumlah {
+        margin: 0 18px 6px;
+        font-size: 12px;
+        color: var(--redup);
       }
       #daftar {
         flex: 1;
         overflow-y: auto;
+        padding: 0 10px 12px;
       }
       #map {
         flex: 1;
       }
 
       .item {
-        padding: 7px 12px;
-        border-bottom: 1px solid #e5e5e5;
+        width: 100%;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 4px;
+        padding: 9px 10px;
+        border: 0;
+        border-radius: 10px;
+        background: transparent;
+        text-align: left;
         cursor: pointer;
-        font-size: 13px;
+        font-size: 13.5px;
       }
       .item:hover {
-        background: #e3eef9;
+        background: #fff;
+      }
+      .item.aktif {
+        background: var(--biru-muda);
+        font-weight: 650;
+      }
+      .item:focus-visible {
+        outline: 2px solid var(--hijau);
+        outline-offset: 1px;
       }
       .item .kode {
-        display: inline-block;
-        min-width: 28px;
-        margin-right: 6px;
-        padding: 1px 4px;
-        border-radius: 3px;
-        background: #1f4e79;
+        flex: none;
+        min-width: 32px;
+        padding: 2px 6px;
+        border-radius: 6px;
+        background: var(--biru);
         color: #fff;
-        font-size: 11px;
+        font-size: 11.5px;
+        font-weight: 600;
         text-align: center;
       }
       .pesan {
-        padding: 12px;
+        padding: 12px 8px;
         font-size: 13px;
+        color: var(--redup);
       }
       .pesan.error {
         color: #b00020;
       }
 
+      .leaflet-container {
+        font-family: inherit;
+      }
+      .leaflet-bar,
+      .leaflet-control-layers {
+        border: 0 !important;
+        border-radius: 12px !important;
+        box-shadow: var(--bayang) !important;
+      }
+      .leaflet-bar a:first-child {
+        border-top-left-radius: 12px;
+        border-top-right-radius: 12px;
+      }
+      .leaflet-bar a:last-child {
+        border-bottom-left-radius: 12px;
+        border-bottom-right-radius: 12px;
+      }
+      .leaflet-popup-content-wrapper {
+        border-radius: 12px;
+      }
+
+      /* Layar sempit (ponsel): peta di atas, daftar provinsi di bawah */
       @media (max-width: 700px) {
-        header {
-          padding: 6px 10px;
+        .topbar {
+          padding: 8px 12px;
+          gap: 10px;
         }
-        header h1 {
+        .logo {
+          width: 32px;
+          height: 32px;
+        }
+        .topbar h1 {
           font-size: 16px;
+        }
+        .kembali span {
+          display: none;
         }
         .wadah {
           flex-direction: column;
         }
+        #map {
+          flex: none;
+          height: 55%;
+          order: -1;
+        }
         #panel {
           width: 100%;
-          height: 35%;
+          flex: 1;
+          min-height: 0;
           border-right: 0;
-          border-bottom: 1px solid #ddd;
+          border-top: 1px solid var(--garis);
+        }
+        .cari-bungkus {
+          margin: 10px 10px 4px;
         }
         #cari {
-          margin: 8px;
           font-size: 16px; /* 16px: iOS tidak memperbesar halaman saat mengetik */
         }
         .item {
-          padding: 10px 12px; /* target sentuh lebih besar */
+          padding: 11px 10px; /* target sentuh lebih besar */
           font-size: 14px;
         }
       }
@@ -131,16 +265,70 @@
     ></script>
   </head>
   <body>
-    <header>
+    <header class="topbar">
+      <div class="logo" aria-hidden="true">
+        <svg
+          width="22"
+          height="22"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="#fff"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path
+            d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"
+          />
+          <circle cx="12" cy="9.5" r="2.5" />
+        </svg>
+      </div>
       <div>
         <h1>Peta Provinsi Indonesia</h1>
         <small id="status">Memuat data provinsi...</small>
       </div>
+      <a class="kembali" href="/" title="Kembali ke beranda">
+        <svg
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M15 18l-6-6 6-6" />
+        </svg>
+        <span>Beranda</span>
+      </a>
     </header>
 
     <div class="wadah">
       <div id="panel">
-        <input id="cari" type="search" placeholder="Cari provinsi..." />
+        <div class="cari-bungkus">
+          <svg
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.2"
+            stroke-linecap="round"
+            aria-hidden="true"
+          >
+            <circle cx="11" cy="11" r="7" />
+            <path d="M20 20l-3.5-3.5" />
+          </svg>
+          <input
+            id="cari"
+            type="search"
+            placeholder="Cari provinsi..."
+            aria-label="Cari provinsi"
+          />
+        </div>
+        <div id="jumlah"></div>
         <div id="daftar"><div class="pesan">Memuat data...</div></div>
       </div>
       <div id="map"></div>
@@ -187,6 +375,16 @@
         return div.innerHTML;
       }
 
+      let jumlahProvinsi = 0;
+
+      // Tandai item yang sedang dipilih di daftar
+      function tandai(item) {
+        document
+          .querySelectorAll("#daftar .item.aktif")
+          .forEach((el) => el.classList.remove("aktif"));
+        if (item) item.classList.add("aktif");
+      }
+
       // 3. Muat provinces.json lalu buat marker dan daftar
       async function muatProvinsi() {
         const status = document.getElementById("status");
@@ -203,20 +401,28 @@
             const lat = Number(p.latitude);
             const lon = Number(p.longitude);
 
-            const marker = L.marker([lat, lon], { title: p.name })
-              .bindPopup(
-                `<b>${aman(p.name)}</b><br>
-                                    Kode wilayah: ${aman(p.id)}<br>
-                                    <small>Lat ${lat}, Lon ${lon}</small>`,
-              )
-              .bindTooltip(p.name);
-            marker.addTo(lapisanProvinsi);
-
             // Item di daftar samping
-            const item = document.createElement("div");
+            const item = document.createElement("button");
+            item.type = "button";
             item.className = "item";
             item.dataset.nama = p.name.toLowerCase();
             item.innerHTML = `<span class="kode">${aman(p.id)}</span>${aman(p.name)}`;
+
+            const marker = L.marker([lat, lon], { title: p.name })
+              .bindPopup(
+                `<b>${aman(p.name)}</b><br>
+                 Kode wilayah: ${aman(p.id)}<br>
+                 <small>Lat ${lat}, Lon ${lon}</small>`,
+              )
+              .bindTooltip(p.name)
+              // Popup dibuka (dari marker atau daftar): tandai item di daftar
+              .on("popupopen", () => {
+                tandai(item);
+                item.scrollIntoView({ block: "nearest", behavior: "smooth" });
+              })
+              .on("popupclose", () => item.classList.remove("aktif"));
+            marker.addTo(lapisanProvinsi);
+
             item.onclick = () => {
               map.flyTo([lat, lon], 7);
               marker.openPopup();
@@ -224,6 +430,8 @@
             daftar.appendChild(item);
           });
 
+          jumlahProvinsi = dataProvinsi.length;
+          perbaruiJumlah(jumlahProvinsi);
           map.fitBounds(lapisanProvinsi.getBounds(), { padding: [30, 30] });
           status.textContent = `${dataProvinsi.length} provinsi dimuat dari provinces.json`;
         } catch (err) {
@@ -236,12 +444,34 @@
         }
       }
 
+      function perbaruiJumlah(tampil) {
+        document.getElementById("jumlah").textContent =
+          tampil === jumlahProvinsi
+            ? `${jumlahProvinsi} provinsi`
+            : `${tampil} dari ${jumlahProvinsi} provinsi`;
+      }
+
       // 4. Pencarian provinsi di daftar
       document.getElementById("cari").addEventListener("input", (e) => {
-        const kata = e.target.value.toLowerCase();
+        const kata = e.target.value.toLowerCase().trim();
+        let tampil = 0;
         document.querySelectorAll("#daftar .item").forEach((item) => {
-          item.style.display = item.dataset.nama.includes(kata) ? "" : "none";
+          const cocok = item.dataset.nama.includes(kata);
+          item.style.display = cocok ? "" : "none";
+          if (cocok) tampil++;
         });
+        perbaruiJumlah(tampil);
+        let kosong = document.getElementById("kosong");
+        if (tampil === 0 && !kosong) {
+          kosong = document.createElement("div");
+          kosong.id = "kosong";
+          kosong.className = "pesan";
+          document.getElementById("daftar").appendChild(kosong);
+        }
+        if (kosong) {
+          kosong.textContent = `Tidak ada provinsi dengan kata "${e.target.value}".`;
+          kosong.style.display = tampil === 0 ? "" : "none";
+        }
       });
 
       muatProvinsi();

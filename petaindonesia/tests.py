@@ -45,6 +45,16 @@ class PraktikumLeafletTest(TestCase):
             resp = self.client.get(f"/petaindonesia/peta{n}/")
             self.assertTemplateUsed(resp, f"petaindonesia/peta{n}.html")
 
+    def test_halaman_praktikum8_responsif(self):
+        # Tanpa meta viewport, peramban ponsel merender halaman selebar 980 px lalu mengecilkannya
+        for url in ["/", "/petaindonesia/peta01/", "/petaindonesia/peta02/",
+                    "/petaindonesia/peta03/", "/petaindonesia/provinsi/",
+                    "/petaindonesia/petani_jawa/"]:
+            resp = self.client.get(url)
+            self.assertContains(resp, 'name="viewport" content="width=device-width, initial-scale=1.0"')
+        for url in ["/petaindonesia/provinsi/", "/petaindonesia/petani_jawa/"]:
+            self.assertContains(self.client.get(url), "@media (max-width: 700px)")
+
     def test_peta03_memuat_objek_geojson(self):
         resp = self.client.get("/petaindonesia/peta03/")
         self.assertContains(resp, "L.geoJSON(loi")
