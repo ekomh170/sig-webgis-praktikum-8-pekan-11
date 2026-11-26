@@ -55,3 +55,12 @@ def peta_provinsi(request):
     # Template memuat static/json/provinces.json lewat fetch()
     return render(request, "petaindonesia/peta_provinsi.html")
 
+
+# Kode provinsi = nama file GeoJSON di static/json (31.geojson = DKI Jakarta)
+# dan kolom "kode" pada static/json/petani_jawa.json.
+KODE_PROVINSI_JAWA = ["31", "32", "33", "34", "35", "36"]
+
+
+def petani_jawa(request):
+    context = {"kode_provinsi": KODE_PROVINSI_JAWA}
+    return render(request, "petaindonesia/petani_jawa.html", context)
