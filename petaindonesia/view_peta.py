@@ -50,3 +50,8 @@ def peta03(request):
     # Memuat objek GeoJSON (titik Kampus A STT-NF) dengan L.geoJSON
     return render(request, 'petaindonesia/peta03.html')
 
+
+def peta_provinsi(request):
+    # Template memuat static/json/provinces.json lewat fetch()
+    return render(request, "petaindonesia/peta_provinsi.html")
+

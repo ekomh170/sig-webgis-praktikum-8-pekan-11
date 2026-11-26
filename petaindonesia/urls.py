@@ -10,4 +10,5 @@ urlpatterns = [
     path('petaindonesia/peta01/', view_peta.peta01, name='peta01'),
     path('petaindonesia/peta02/', view_peta.peta02, name='peta02'),
     path('petaindonesia/peta03/', view_peta.peta03, name='peta03'),
+    path('petaindonesia/provinsi/', view_peta.peta_provinsi, name='peta_provinsi'),
 ]
